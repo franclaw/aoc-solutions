@@ -1,8 +1,7 @@
 import sys
 
 s=open(sys.argv[1]).read().strip()
-# parse into (id, len) files and free gaps
-items=[]  # list of ('f',id,len) or ('.',None,len)
+items=[]  # ['f',id,len] / ['.',None,len]
 fid=0
 for i,ch in enumerate(s):
     n=int(ch)
@@ -31,20 +30,18 @@ def p1(items):
     return checksum(bl)
 
 def p2(items):
-    # whole-file moves: for each file from right to left, move into first gap big enough
     items=[it[:] for it in items]
     for k in range(len(items)-1,-1,-1):
-        if items[k][0]!='f': continue
+        if items[k][0]!='f' or items[k][2]==0: continue
         _,i,n=items[k]
         for j in range(k):
             if items[j][0]=='.' and items[j][2]>=n:
-                # move file into gap j
-                items[k][2]=0; items[k]=['.',None,0] if False else ['f',i,0]
                 rem=items[j][2]-n
-                items[j]=['f',i,n]
-                if rem: items.insert(j+1,['.',None,rem])
+                items[k]=['.',None,n]                       # vacated space becomes free
+                items[j]=['f',i,n]                          # file occupies head of gap
+                if rem: items.insert(j+1,['.',None,rem])    # leftover stays free
                 break
-    return checksum(blocks([it for it in items if it[2]>0]))
+    return checksum(blocks(items))
 
 if __name__=='__main__':
     print('p1', p1(items))
