@@ -176,7 +176,11 @@ def cmd_submit(year, day, level, answer):
             ('NOT_LOGGED_IN', r'You must login'), ('DAY_LOCKED', r'before it unlocks')]
     for name, p in pats:
         if re.search(p, t):
-            print(f'VERDICT {name}')
+            if name=='RATE_LIMITED':
+                w=re.search(r'[Pp]lease wait (\d+)s', t)
+                print(f"VERDICT RATE_LIMITED wait={'?s' if not w else w.group(1)+'s'}")
+            else:
+                print(f'VERDICT {name}')
             return
     print(f'VERDICT UNKNOWN code={code} head={html.unescape(re.sub("<[^>]+>"," ",t))[:150]}')
 
