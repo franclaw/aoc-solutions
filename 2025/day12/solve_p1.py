@@ -5,7 +5,7 @@ Part 2: for regions that DON'T fit, the largest region area (or whatever the puz
 Model: for each shape s and each placement p (deduped under rotations/flips) a binary var;
 per-cell capacity <=1; sum over placements of s == required count.
 """
-import re, sys
+import re, sys, os, time
 
 def parse(text):
     lines=text.splitlines()
@@ -72,16 +72,31 @@ def main():
     path=sys.argv[1]
     shapes,regions=parse(open(path).read())
     fit=0; unknown=0
-    import time
+    results_path='results.tsv'
+    done={}
+    if os.path.exists(results_path):
+        for l in open(results_path):
+            try:
+                i,v=l.split()
+                done[int(i)]=v
+            except ValueError:
+                pass
+        print(f'resuming: {len(done)} regions already decided',flush=True)
+    out=open(results_path,'a')
     t0=time.time()
     for i,(W,H,reqs) in enumerate(regions):
+        if i in done:
+            if done[i]=='fit': fit+=1
+            continue
         need=sum(sum(r.count('#') for r in sh)*rq for sh,rq in zip(shapes,reqs))
         if need>W*H:
             ok=False
         else:
             ok=feasible(shapes,W,H,reqs,cp_model)
         if ok is None: unknown+=1; print(f'region {i}: UNKNOWN',flush=True)
-        elif ok: fit+=1
+        else:
+            out.write(f'{i} {"fit" if ok else "no"}\n'); out.flush()
+            if ok: fit+=1
         if i%20==0: print(f'progress {i}/{len(regions)} fit={fit} unknown={unknown} {time.time()-t0:.0f}s',flush=True)
     print('FITTING:',fit,'UNKNOWN:',unknown, 'of', len(regions))
 
