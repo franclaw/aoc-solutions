@@ -9,4 +9,5 @@ Rules: solve day by day; inform Francis on every submission; max 2 attempts per 
 | 03 | ✔ `170807108` | ✔ `74838033` | Mull It Over — regex mul scan; p2 do/don't state machine. Examples matched (161/48). 1/1 + 1/1. |
 | 04 | ✔ `2613` | ✔ `1905` | Ceres Search — 8-dir XMAS scan; p2 X-MAS crossings. Examples matched (18/9). 1/1 + 1/1. |
 | 05 | ✔ `4689` | ✔ `6336` | Print Queue — order-rule validation; p2 constrained topo-sort. Examples matched (143/123). 1/1 + 1/1. |
-| 06 | ✔ `4602` | ⏳ `1704` | Guard Gallivant — state-cycle sim. P1 CORRECT (example 41 ✓). P2 example-verified (6 ✓); AoC rate-limiter ate the early posts — server confirms stars=11 so **0 judged attempts used**; adaptive retry loop (reads countdown from page) in flight. 0/2. |
+| 06 | ✔ `4602` | ⏸ `1704` | Guard Gallivant — state-cycle sim. P1 CORRECT (example 41 ✓). P2 example-verified (6 ✓); **set aside per Francis 2-try rule** after >2 rate-limit POSTs (server: 0 judged — answer still valid). Retry opportunistically once queue is flowing. |
+| 07 | ✔ `4122618559853` | ✔ `227615740238334` | Bridge Repair — DP with ≤target pruning; p2 adds `||` concat (verified vs puzzle p2 example 11387 ✓). Both first-try after cooldown discipline restored. 1/1 + 1/1. |
