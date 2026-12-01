@@ -82,7 +82,7 @@ def main():
             ok=feasible(shapes,W,H,reqs,cp_model)
         if ok is None: unknown+=1; print(f'region {i}: UNKNOWN',flush=True)
         elif ok: fit+=1
-        if i%20==0: print(f'progress {i}/{len(regs)} fit={fit} unknown={unknown} {time.time()-t0:.0f}s',flush=True)
+        if i%20==0: print(f'progress {i}/{len(regions)} fit={fit} unknown={unknown} {time.time()-t0:.0f}s',flush=True)
     print('FITTING:',fit,'UNKNOWN:',unknown, 'of', len(regions))
 
 if __name__=='__main__':
