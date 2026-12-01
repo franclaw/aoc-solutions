@@ -9,3 +9,4 @@ Rules: solve day by day; inform Francis on every submission; max 2 attempts per 
 | 03 | ✔ `170807108` | ✔ `74838033` | Mull It Over — regex mul scan; p2 do/don't state machine. Examples matched (161/48). 1/1 + 1/1. |
 | 04 | ✔ `2613` | ✔ `1905` | Ceres Search — 8-dir XMAS scan; p2 X-MAS crossings. Examples matched (18/9). 1/1 + 1/1. |
 | 05 | ✔ `4689` | ✔ `6336` | Print Queue — order-rule validation; p2 constrained topo-sort. Examples matched (143/123). 1/1 + 1/1. |
+| 06 | ✔ `4602` | ⏳ `1704` | Guard Gallivant — state-cycle sim. P1 CORRECT (example 41 ✓). P2 example-verified (6 ✓); candidate set = cells in front of guard on original walk. Submission stuck in AoC rate-limiter; detached retry queued. 1/0 so far for p2. |
