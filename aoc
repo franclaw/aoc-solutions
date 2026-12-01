@@ -132,8 +132,9 @@ def cmd_submit(year, day, level, answer):
     time.sleep(12)  # account-wide rate limit
     code, t = get(f'https://adventofcode.com/{year}/day/{day}/answer',
                   {'level': str(level), 'answer': answer})
+    t = html.unescape(t)
     pats = [('CORRECT', r"That's the right answer"), ('WRONG', r'That is not the right answer'),
-            ('RATE_LIMITED', r'[Pp]lease wait'), ('ALREADY_SOLVED', r'Did you already complete it'),
+            ('RATE_LIMITED', r'[Pp]lease wait|too recently'), ('ALREADY_SOLVED', r'Did you already complete it'),
             ('WRONG_LEVEL', r'right level'), ('REDACTED', r"You haven't solved this"),
             ('NOT_LOGGED_IN', r'You must login'), ('DAY_LOCKED', r'before it unlocks')]
     for name, p in pats:
