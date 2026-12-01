@@ -7,8 +7,11 @@ Usage:
   aoc parts  YEAR DAY            extract Part Two text -> puzzle_p2.md (after P1 solved)
   aoc example YEAR DAY           extract every <pre> example block ->
                                  example_N.txt / p2_example_N.txt (from live HTML)
-  aoc try YEAR DAY LEVEL ANS     commit day, then submit (the required order, one step)
-  aoc submit YEAR DAY LEVEL ANS  rate-limited answer POST; VERDICT line out
+  aoc run   YEAR DAY [FILES...]  run solve.py (default input.txt); p1/p2 output
+                                 lines are captured into answer.txt
+  aoc try YEAR DAY LEVEL ANS|p1|p2  commit day, then submit (the required order, one step)
+  aoc submit YEAR DAY LEVEL ANS|p1|p2 rate-limited answer POST; VERDICT line out;
+                                 ANS p1/p2 reads the value from answer.txt
   aoc commit YEAR DAY [MSG]      git add/commit/push this day's solution
 
 Notes:
@@ -124,11 +127,45 @@ def cmd_example(year, day):
     if not total:
         print('no <pre> example blocks found')
 
+VENV = '/home/fduvivier/.venvs/aoc/bin/python'
+
+def cmd_run(year, day, *files):
+    d = day_dir(year, day)
+    for f in (files or ('input.txt',)):
+        print(f'=== solve.py {f}')
+        r = subprocess.run([VENV, 'solve.py', f], cwd=d, capture_output=True, text=True)
+        sys.stdout.write(r.stdout)
+        if r.returncode:
+            sys.stderr.write(r.stderr)
+            continue
+        if f == 'input.txt':
+            found = re.findall(r'^p([12])\s+(\S+)', r.stdout, re.M)
+            if found:
+                with open(f'{d}/answer.txt', 'w') as fh:
+                    for lvl, val in found:
+                        fh.write(f'p{lvl} {val}\n')
+                print(f'WROTE {d}/answer.txt: ' + ' '.join(f'p{l}={v}' for l, v in found))
+            else:
+                print('NOTE: no p1/p2 lines in output — answer.txt not written')
+
+def answer_from_file(d, level):
+    try:
+        vals = dict(re.findall(r'^p([12])\s+(\S+)', open(f'{d}/answer.txt').read(), re.M))
+    except FileNotFoundError:
+        sys.exit('no answer.txt — run: aoc run YEAR DAY')
+    v = vals.get(str(level))
+    if v is None:
+        sys.exit(f'no p{level} in answer.txt')
+    print(f'FROM-FILE p{level} = {v}')
+    return v
+
 def cmd_try(year, day, level, answer):
     cmd_commit(year, day, f'{year} day {day}: pre-submission p{level}')
     cmd_submit(year, day, level, answer)
 
 def cmd_submit(year, day, level, answer):
+    if answer in ('p1', 'p2'):
+        answer = answer_from_file(day_dir(year, day), answer[1])
     time.sleep(12)  # account-wide rate limit
     code, t = get(f'https://adventofcode.com/{year}/day/{day}/answer',
                   {'level': str(level), 'answer': answer})
@@ -168,6 +205,7 @@ def main():
         'fetch': lambda: cmd_fetch(*[int(x) for x in sys.argv[2:4]]),
         'parts': lambda: cmd_parts(*[int(x) for x in sys.argv[2:4]]),
         'example': lambda: cmd_example(*[int(x) for x in sys.argv[2:4]]),
+        'run': lambda: cmd_run(int(sys.argv[2]), int(sys.argv[3]), *sys.argv[4:]),
         'try': lambda: cmd_try(*[int(x) for x in sys.argv[2:5]], sys.argv[5]),
         'submit': lambda: cmd_submit(*[int(x) for x in sys.argv[2:5]], sys.argv[5]),
         'commit': lambda: cmd_commit(sys.argv[2], sys.argv[3],
