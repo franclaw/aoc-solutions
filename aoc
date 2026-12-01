@@ -5,6 +5,9 @@ Usage:
   aoc status YEAR DAY            verify login + whether the puzzle is available
   aoc fetch  YEAR DAY            save <year>/day<NN>/puzzle.md and input.txt
   aoc parts  YEAR DAY            extract Part Two text -> puzzle_p2.md (after P1 solved)
+  aoc example YEAR DAY           extract every <pre> example block ->
+                                 example_N.txt / p2_example_N.txt (from live HTML)
+  aoc try YEAR DAY LEVEL ANS     commit day, then submit (the required order, one step)
   aoc submit YEAR DAY LEVEL ANS  rate-limited answer POST; VERDICT line out
   aoc commit YEAR DAY [MSG]      git add/commit/push this day's solution
 
@@ -97,6 +100,34 @@ def cmd_parts(year, day):
     open(f'{d}/puzzle_p2.md', 'w').write(to_md(arts[1]))
     print(f'SAVED {d}/puzzle_p2.md')
 
+def extract_pres(fragment):
+    out = []
+    for m in re.finditer(r'<pre><code>(.*?)</code></pre>', fragment, re.S):
+        code = html.unescape(re.sub(r'<[^>]+>', '', m.group(1))).strip('\n')
+        out.append(code)
+    return out
+
+def cmd_example(year, day):
+    d = day_dir(year, day)
+    code, t = get(f'https://adventofcode.com/{year}/day/{day}')
+    arts = articles(t)
+    if not arts:
+        sys.exit(f'no puzzle (code {code})')
+    total = 0
+    for i, art in enumerate(arts):
+        prefix = 'example' if i == 0 else 'p2_example'
+        for n, block in enumerate(extract_pres(art), 1):
+            fn = f'{d}/{prefix}_{n}.txt'
+            open(fn, 'w').write(block + '\n')
+            print(f'SAVED {fn} ({len(block)}b)')
+            total += 1
+    if not total:
+        print('no <pre> example blocks found')
+
+def cmd_try(year, day, level, answer):
+    cmd_commit(year, day, f'{year} day {day}: pre-submission p{level}')
+    cmd_submit(year, day, level, answer)
+
 def cmd_submit(year, day, level, answer):
     time.sleep(12)  # account-wide rate limit
     code, t = get(f'https://adventofcode.com/{year}/day/{day}/answer',
@@ -135,6 +166,8 @@ def main():
         'status': lambda: cmd_status(*[int(x) for x in sys.argv[2:4]]),
         'fetch': lambda: cmd_fetch(*[int(x) for x in sys.argv[2:4]]),
         'parts': lambda: cmd_parts(*[int(x) for x in sys.argv[2:4]]),
+        'example': lambda: cmd_example(*[int(x) for x in sys.argv[2:4]]),
+        'try': lambda: cmd_try(*[int(x) for x in sys.argv[2:5]], sys.argv[5]),
         'submit': lambda: cmd_submit(*[int(x) for x in sys.argv[2:5]], sys.argv[5]),
         'commit': lambda: cmd_commit(sys.argv[2], sys.argv[3],
                                     ' '.join(sys.argv[4:]) or None),
