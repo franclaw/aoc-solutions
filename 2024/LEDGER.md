@@ -7,3 +7,4 @@ Rules: solve day by day; inform Francis on every submission; max 2 attempts per 
 | 01 | ✔ `2164381` | ✔ `20719933` | Historian Hysteria — sort+zip distances; similarity via Counter. 1/1 + 1/1, examples matched. |
 | 02 | ✔ `483` | ✔ `528` | Red-Nosed Reports — monotone diff∈[1,3] check; p2 via one-level removal. Example matched (2/4). 1/1 + 1/1. |
 | 03 | ✔ `170807108` | ✔ `74838033` | Mull It Over — regex mul scan; p2 do/don't state machine. Examples matched (161/48). 1/1 + 1/1. |
+| 04 | ✔ `2613` | ✔ `1905` | Ceres Search — 8-dir XMAS scan; p2 X-MAS crossings. Examples matched (18/9). 1/1 + 1/1. |
