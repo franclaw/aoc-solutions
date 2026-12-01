@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""aoc — Advent of Code helper for account franclaw (one tool, both years).
+
+Usage:
+  aoc status YEAR DAY            verify login + whether the puzzle is available
+  aoc fetch  YEAR DAY            save <year>/day<NN>/puzzle.md and input.txt
+  aoc parts  YEAR DAY            extract Part Two text -> puzzle_p2.md (after P1 solved)
+  aoc submit YEAR DAY LEVEL ANS  rate-limited answer POST; VERDICT line out
+  aoc commit YEAR DAY [MSG]      git add/commit/push this day's solution
+
+Notes:
+  - Session cookie: ~/.config/aoc/session (refresh via the managed browser:
+    open https://adventofcode.com, GitHub login, then dump the `session` cookie).
+  - Must run from the repo root (expects ./<year>/day<NN>/ layout).
+"""
+import sys, os, re, html, time, subprocess, urllib.request, urllib.parse
+
+COOKIE = os.path.expanduser('~/.config/aoc/session')
+UA = 'donbosco-aoc-bot (don-bosco openclaw)'
+
+def cookie():
+    try:
+        return open(COOKIE).read().strip()
+    except FileNotFoundError:
+        sys.exit(f'no session cookie at {COOKIE}')
+
+def get(url, data=None):
+    req = urllib.request.Request(url)
+    req.add_header('User-Agent', UA)
+    req.add_header('Cookie', f'session={cookie()}')
+    if data is not None:
+        body = urllib.parse.urlencode(data).encode()
+        req.add_header('Content-Type', 'application/x-www-form-urlencoded')
+    try:
+        r = urllib.request.urlopen(req, body if data is not None else None, timeout=30)
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode(errors='replace')
+    return r.getcode(), r.read().decode()
+
+def day_dir(year, day):
+    return os.path.join(str(year), f'day{int(day):02d}')
+
+def to_md(fragment):
+    frags = re.split(r'(<pre><code>.*?</code></pre>)', fragment, re.S)
+    out = []
+    for f in frags:
+        if f.startswith('<pre>'):
+            code = re.search(r'<pre><code>(.*?)</code></pre>', f, re.S).group(1)
+            out.append('\n```\n' + html.unescape(code).rstrip('\n') + '\n```\n')
+        else:
+            f = re.sub(r'<span title="([^"]*)">([^<]*)</span>', r'\2 (\1)', f)
+            f = re.sub(r'<h2[^>]*>(.*?)</h2>',
+                       lambda m: '\n## ' + re.sub('<[^>]+>', '', m.group(1)).strip() + '\n', f)
+            f = re.sub(r'<[^>]+>', '', f)
+            f = html.unescape(f)
+            f = re.sub(r'[ \t]+', ' ', f)
+            f = re.sub(r'\n{2,}', '\n\n', f)
+            out.append(f)
+    return ''.join(out).strip()
+
+def articles(t):
+    return re.findall(r'<article[^>]*>(.*?)</article>', t, re.S)
+
+def cmd_status(year, day):
+    code, t = get(f'https://adventofcode.com/{year}/day/{day}')
+    logged = 'Log Out' in t
+    if 'before it unlocks' in t:
+        print(f'DAY_UNAVAILABLE year={year} day={day} logged_in={logged}')
+    elif code == 200 and logged:
+        n = len(articles(t))
+        stars = re.search(r'star-count">(\d+)', t)
+        print(f'OK year={year} day={day} articles={n} stars_total={stars.group(1) if stars else "?"}')
+    else:
+        print(f'FAIL year={year} day={day} code={code} logged_in={logged}')
+
+def cmd_fetch(year, day):
+    d = day_dir(year, day)
+    os.makedirs(d, exist_ok=True)
+    code, t = get(f'https://adventofcode.com/{year}/day/{day}')
+    arts = articles(t)
+    if not arts:
+        sys.exit(f'no puzzle (code {code}): unlock message or not logged in')
+    md = '\n\n'.join(to_md(a) for a in arts)
+    open(f'{d}/puzzle.md', 'w').write(md)
+    code, inp = get(f'https://adventofcode.com/{year}/day/{day}/input')
+    if 'differ by user' in inp:
+        sys.exit('input blocked: session expired? refresh cookie')
+    open(f'{d}/input.txt', 'w').write(inp)
+    print(f'SAVED {d}/puzzle.md ({len(md)}b) input.txt ({len(inp)}b)')
+
+def cmd_parts(year, day):
+    d = day_dir(year, day)
+    code, t = get(f'https://adventofcode.com/{year}/day/{day}')
+    arts = articles(t)
+    if len(arts) < 2:
+        sys.exit('Part Two text not visible yet (solve Part 1 first)')
+    open(f'{d}/puzzle_p2.md', 'w').write(to_md(arts[1]))
+    print(f'SAVED {d}/puzzle_p2.md')
+
+def cmd_submit(year, day, level, answer):
+    time.sleep(12)  # account-wide rate limit
+    code, t = get(f'https://adventofcode.com/{year}/day/{day}/answer',
+                  {'level': str(level), 'answer': answer})
+    pats = [('CORRECT', r"That's the right answer"), ('WRONG', r'That is not the right answer'),
+            ('RATE_LIMITED', r'[Pp]lease wait'), ('ALREADY_SOLVED', r'Did you already complete it'),
+            ('WRONG_LEVEL', r'right level'), ('REDACTED', r"You haven't solved this"),
+            ('NOT_LOGGED_IN', r'You must login'), ('DAY_LOCKED', r'before it unlocks')]
+    for name, p in pats:
+        if re.search(p, t):
+            print(f'VERDICT {name}')
+            return
+    print(f'VERDICT UNKNOWN code={code} head={html.unescape(re.sub("<[^>]+>"," ",t))[:150]}')
+
+def cmd_commit(year, day, msg=None):
+    d = day_dir(year, day)
+    subprocess.run(['git', 'add', '-A'], check=True)
+    msg = msg or f'{year} day {day}: solution + submission artifacts'
+    r = subprocess.run(['git', 'diff', '--cached', '--quiet'])
+    if r.returncode == 0:
+        print('COMMIT nothing-to-commit')
+    else:
+        subprocess.run(['git', '-c', 'user.name=franclaw', '-c',
+                        'user.email=franclaw@users.noreply.github.com',
+                        'commit', '-q', '-m', msg], check=True)
+    env = dict(os.environ, GIT_SSH_COMMAND='ssh -i ~/.ssh/id_franclaw -o IdentitiesOnly=yes')
+    subprocess.run(['git', 'push', '-q', 'origin', 'HEAD'], check=True, env=env)
+    print('PUSHED')
+
+def main():
+    if len(sys.argv) < 3:
+        print(__doc__); sys.exit(2)
+    cmd = sys.argv[1]
+    args = [int(x) for x in sys.argv[2:4]] if cmd != 'commit' else [sys.argv[2], sys.argv[3]]
+    handlers = {
+        'status': lambda: cmd_status(*[int(x) for x in sys.argv[2:4]]),
+        'fetch': lambda: cmd_fetch(*[int(x) for x in sys.argv[2:4]]),
+        'parts': lambda: cmd_parts(*[int(x) for x in sys.argv[2:4]]),
+        'submit': lambda: cmd_submit(*[int(x) for x in sys.argv[2:5]], sys.argv[5]),
+        'commit': lambda: cmd_commit(sys.argv[2], sys.argv[3],
+                                    ' '.join(sys.argv[4:]) or None),
+    }
+    if cmd not in handlers:
+        print(__doc__); sys.exit(2)
+    handlers[cmd]()
+
+if __name__ == '__main__':
+    main()
