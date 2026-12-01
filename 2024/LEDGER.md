@@ -11,3 +11,4 @@ Rules: solve day by day; inform Francis on every submission; max 2 attempts per 
 | 05 | ✔ `4689` | ✔ `6336` | Print Queue — order-rule validation; p2 constrained topo-sort. Examples matched (143/123). 1/1 + 1/1. |
 | 06 | ✔ `4602` | ⏸ `1704` | Guard Gallivant — state-cycle sim. P1 CORRECT (example 41 ✓). P2 example-verified (6 ✓); **set aside per Francis 2-try rule** after >2 rate-limit POSTs (server: 0 judged — answer still valid). Retry opportunistically once queue is flowing. |
 | 07 | ✔ `4122618559853` | ✔ `227615740238334` | Bridge Repair — DP with ≤target pruning; p2 adds `||` concat (verified vs puzzle p2 example 11387 ✓). Both first-try after cooldown discipline restored. 1/1 + 1/1. |
+| 08 | ✔ `289` | ✔ `1030` | Resonant Collinearity — antinode geometry per same-freq pair; p2 all harmonic positions along rays (verified vs puzzle examples 14/34 ✓). Both first-try. 1/1 + 1/1. |
