@@ -42,7 +42,7 @@ for job in sys.argv[1:]:
     year,day,level=job.split(':')
     year,day=int(year),int(day)
     lvl=1 if level=='p1' else 2
-    ans=answer_from_file(year,day,lvl)
+    ans=answer_from_file(year,day,'p'+str(lvl))
     before=marks(year,day)
     for attempt in range(3):
         print(f'== {year}/{day:02d} p{lvl} = {ans} (try {before})', flush=True)
