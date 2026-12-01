@@ -23,11 +23,13 @@ def count_pairs(text):
     for blk in text.strip().split('\n\n'):
         rows=blk.rstrip().split('\n')
         w=len(rows[0])
+        is_lock = rows[0]=='#'*w
         counts=[0]*w
-        for r in rows[1:-1]:
+        body = rows[1:] if is_lock else rows[:-1]   # exclude the solid base row only
+        for r in body:
             for i,c in enumerate(r):
                 if c=='#': counts[i]+=1
-        (locks if rows[0]=='#'*w else keys2).append(counts)
+        (locks if is_lock else keys2).append(counts)
     n=0
     for a in locks:
         for b in keys2:
