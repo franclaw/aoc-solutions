@@ -39,7 +39,8 @@ def post(year, day, level, ans):
         return e.read().decode(errors='replace')
 
 for job in sys.argv[1:]:
-    year,day,level=map(int,job.split(':'))
+    year,day,level=job.split(':')
+    year,day=int(year),int(day)
     lvl=1 if level=='p1' else 2
     ans=answer_from_file(year,day,lvl)
     before=marks(year,day)
