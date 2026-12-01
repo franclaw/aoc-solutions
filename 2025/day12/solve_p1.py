@@ -72,6 +72,8 @@ def main():
     path=sys.argv[1]
     shapes,regions=parse(open(path).read())
     fit=0; unknown=0
+    import time
+    t0=time.time()
     for i,(W,H,reqs) in enumerate(regions):
         need=sum(sum(r.count('#') for r in sh)*rq for sh,rq in zip(shapes,reqs))
         if need>W*H:
@@ -80,6 +82,7 @@ def main():
             ok=feasible(shapes,W,H,reqs,cp_model)
         if ok is None: unknown+=1; print(f'region {i}: UNKNOWN',flush=True)
         elif ok: fit+=1
+        if i%20==0: print(f'progress {i}/{len(regs)} fit={fit} unknown={unknown} {time.time()-t0:.0f}s',flush=True)
     print('FITTING:',fit,'UNKNOWN:',unknown, 'of', len(regions))
 
 if __name__=='__main__':
