@@ -5,4 +5,4 @@ Rules: solve day by day; inform Francis on every submission; max 2 attempts per 
 | Day | P1 | P2 | Notes |
 |-----|----|----|-------|
 | 01 | ✔ `2164381` | ✔ `20719933` | Historian Hysteria — sort+zip distances; similarity via Counter. 1/1 + 1/1, examples matched. |
-| 02 | – | – | in progress |
+| 02 | ✔ `483` | ✔ `528` | Red-Nosed Reports — monotone diff∈[1,3] check; p2 via one-level removal. Example matched (2/4). 1/1 + pending verdict. |
