@@ -38,13 +38,117 @@ def evaluate(vals, gates):
     return num
 
 if __name__=='__main__':
+    pass  # real dispatch at end of file
+
+# ---------- Part Two ----------
+import random
+
+def topo(gates):
+    prod={g[0]: g for g in gates}
+    indeg={g[0]: sum(1 for w in (g[2],g[3]) if w in prod) for g in gates}
+    order=[]; stack=[g for g in gates if indeg[g[0]]==0]
+    consumers={}
+    for g in gates:
+        for w in (g[2],g[3]):
+            if w in prod: consumers.setdefault(w,[]).append(g)
+    while stack:
+        g=stack.pop(); order.append(g)
+        for c in consumers.get(g[0],[]):
+            indeg[c[0]]-=1
+            if indeg[c[0]]==0: stack.append(c)
+    return order
+
+def sim_val(order, wire_map, init):
+    vals=dict(init)
+    for out,op,a,b in order:
+        va=vals.get(wire_map.get(a,a)); vb=vals.get(wire_map.get(b,b))
+        if va is None or vb is None: raise KeyError
+        vals[out]= {'AND':va&vb,'OR':va|vb,'XOR':va^vb}[op]
+    return vals
+
+def make_vecs(n,seed=42):
+    rnd=random.Random(seed)
+    vecs=[]
+    for i in range(n):
+        x=rnd.getrandbits(n) if i>2 else [0,(1<<n)-1,rnd.getrandbits(n)//2][i]
+        y=rnd.getrandbits(n) if i>2 else (0 if i==0 else (1<<n)-1 if i==1 else rnd.getrandbits(n))
+        vecs.append((x,y))
+    return vecs
+
+def wrong_bits(order, wire_map, xbits, ybits, znames, vecs, expected_fn):
+    bad=set()
+    for x,y in vecs:
+        init=dict(zip(xbits,[(x>>i)&1 for i in range(len(xbits))]))
+        init.update(zip(ybits,[(y>>i)&1 for i in range(len(ybits))]))
+        v=sim_val(order,wire_map,init)
+        got=0; exp=expected_fn(x,y)&((1<<len(znames))-1)
+        for i,w in enumerate(znames):
+            got |= v.get(wire_map.get(w,w),0)<<i
+        d=got^exp
+        i=0
+        while d and i<len(znames):
+            if d&1: bad.add(i)
+            d>>=1; i+=1
+    return bad
+
+def solve_swaps(vals, gates, nbits, required=4, expected_fn=lambda x,y:x+y, znames=None):
+    order=topo(gates)
+    xbits=[f'x{i:02d}' for i in range(nbits)]
+    ybits=[f'y{i:02d}' for i in range(nbits)]
+    if znames is None: znames=[f'z{i:02d}' for i in range(nbits+1)]
+    vecs_big=make_vecs(24,nbits)
+    vecs_small=vecs_big[:6]
+    outs=[g[0] for g in gates]
+    def cone_gates(wire_map, zi):
+        # raw outputs affecting actual wire name zi
+        prod={wire_map.get(g[0],g[0]): g for g in gates}
+        seen=set(); stack=[zi]
+        while stack:
+            w=stack.pop()
+            g=prod.get(w)
+            if g is None or g[0] in seen: continue
+            seen.add(g[0])
+            rawa=wire_map.get(g[2],g[2]); rawb=wire_map.get(g[3],g[3])
+            # raw feeders: find gate whose effective name equals these
+            for feed in (g[2],g[3]):
+                eff=wire_map.get(feed,feed)
+                if eff in prod: stack.append(feed)
+        return seen
+    found=[]
+    def dfs(wire_map, used):
+        bad=wrong_bits(order, wire_map, xbits, ybits, znames, vecs_big, expected_fn)
+        if not bad:
+            if len(used)//2==required:
+                found.append(sorted(used)); return True
+            return False
+        i=min(bad)
+        cone=cone_gates(wire_map, znames[i])
+        cands=[o for o in outs if o in cone] or []
+        for a in cands:
+            for b in outs:
+                if a==b or a in used or b in used: continue
+                wm=dict(wire_map); wm[a]=b; wm[b]=a
+                b1=wrong_bits(order, wm, xbits, ybits, znames, vecs_small, expected_fn)
+                if i in b1: continue
+                if dfs(wm, used|{a,b}): return True
+        return False
+    ok=dfs({}, frozenset())
+    return found[0] if ok else None
+
+if __name__=='__main__' and True:
     txt=open(sys.argv[1]).read()
     if sys.argv[1]=='puzzle.md':
         m=re.search(r'((?:[xy]\d+: \d\n)+\n(?:.+(?:OR|AND|XOR).+-> \S+\n)+)', txt)
-        txt2=m.group(1)
-        vals,gates=parse2(txt2)
-        print('example p1', evaluate(vals,gates))   # expect 2024? read from text
+        vals,gates=parse2(m.group(1))
+        print('example p1', evaluate(vals,gates))
+        sec=txt.split('Part Two')[1]
+        m2=re.search(r'((?:[xy]\d\d: [01]\n)+\n(?:x\d\d AND y\d\d -> z\d\d\n?)+)', sec)
+        _,gt2=parse2(m2.group(1))
+        res=solve_swaps(None, gt2, 6, required=2, expected_fn=lambda x,y:x&y, znames=[f'z{i:02d}' for i in range(6)])
+        print('example p2', ','.join(res) if res else 'NOT FOUND')
     else:
         vals,gates=parse2(txt)
         print('p1', evaluate(vals,gates))
-        print('p2 pending')
+        nbits=len({w[1:] for w in vals if w[0]=='x'})
+        res=solve_swaps(None, gates, nbits, required=4)
+        print('p2', ','.join(res) if res else 'NOT FOUND')
