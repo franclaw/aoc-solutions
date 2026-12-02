@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Submit an AoC answer through a real browser (Playwright), like the UI does.
+Usage: pw_submit.py YEAR DAY p1|p2"""
+import sys, pathlib, re
+from playwright.sync_api import sync_playwright
+
+HOME = pathlib.Path.home()
+COOKIE = (HOME / '.config/aoc/session').read_text().strip()
+
+def answer_from_file(year, day, lv):
+    p = HOME / f'.openclaw/workspace/aoc2025/{year}/day{day:02d}/answer.txt'
+    for l in p.read_text().splitlines():
+        k, v = l.split(None, 1)
+        if k.strip() == lv:
+            return v.strip()
+    raise SystemExit(f'no {lv} in {p}')
+
+def verdict_text(page):
+    t = page.inner_text('body')
+    for name, pat in [('CORRECT', r"[Tt]hat's the right answer"),
+                      ('WRONG', r'[Tt]hat is not the right answer'),
+                      ('ALREADY_SOLVED', r'[Dd]id you already complete it'),
+                      ('RATE_LIMITED', r'[Pp]lease wait|too recently'),
+                      ('REDACTED', r"[Yy]ou haven't solved this"),
+                      ('NOT_LOGGED_IN', r'[Yy]ou must')]:
+        if re.search(pat, t):
+            if name == 'RATE_LIMITED':
+                w = re.search(r'[Pp]lease wait (\d+)', t)
+                return f'RATE_LIMITED wait={w.group(1) if w else "?"}'
+            return name
+    return 'UNKNOWN'
+
+def main():
+    year, day, lv = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    lvl = '1' if lv == 'p1' else '2'
+    ans = answer_from_file(year, day, lv)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        ctx = browser.new_context()
+        ctx.add_cookies([{'name': 'session', 'value': COOKIE,
+                          'domain': '.adventofcode.com', 'path': '/'}])
+        page = ctx.new_page()
+        page.goto(f'https://adventofcode.com/{year}/day/{day}', wait_until='domcontentloaded')
+        page.fill('input[name="answer"]', ans)
+        try:
+            page.check(f'input[name="level"][value="{lvl}"]')
+        except Exception:
+            pass  # some versions pre-select or omit level radios
+        page.click('form#answer-form button, form#answer-form input[type=submit], form#answer-form [type=submit]')
+        page.wait_for_load_state('networkidle', timeout=30000)
+        print(verdict_text(page))
+        browser.close()
+
+if __name__ == '__main__':
+    main()
