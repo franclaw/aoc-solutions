@@ -48,4 +48,4 @@ if __name__=='__main__':
         print('example p2', bron_kerbosch(ex))
     else:
         print('p1', p1(adj))
-        print('p2 pending')
+        print('p2', bron_kerbosch(adj))
