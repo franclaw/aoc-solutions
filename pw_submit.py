@@ -41,12 +41,18 @@ def main():
                           'domain': '.adventofcode.com', 'path': '/'}])
         page = ctx.new_page()
         page.goto(f'https://adventofcode.com/{year}/day/{day}', wait_until='domcontentloaded')
-        page.fill('input[name="answer"]', ans)
-        try:
-            page.check(f'input[name="level"][value="{lvl}"]')
-        except Exception:
-            pass  # some versions pre-select or omit level radios
-        page.click('form#answer-form button, form#answer-form input[type=submit], form#answer-form [type=submit]')
+        form = page.locator('form[action$="/answer"]')
+        if form.count() == 0:
+            print('NO_FORM (level not unlocked or layout changed)')
+            browser.close()
+            return
+        rendered_level = form.locator('input[name="level"]').first.input_value()
+        if rendered_level != lvl:
+            print(f'LEVEL_MISMATCH page targets level {rendered_level}, wanted {lvl}')
+            browser.close()
+            return
+        page.fill('form[action$="/answer"] input[name="answer"]', ans)
+        page.click('form[action$="/answer"] input[type=submit]')
         page.wait_for_load_state('networkidle', timeout=30000)
         print(verdict_text(page))
         browser.close()
