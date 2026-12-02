@@ -17,6 +17,13 @@ def answer_from_file(year, day, lv):
 
 def verdict_text(page):
     t = page.inner_text('body')
+    # keep verbatim server sentences for the record
+    raw = pathlib.Path('/home/fduvivier/.openclaw/workspace/aoc2025/last_verdict.txt')
+    for pat in [r"[^\n]*(?:correct answer|right answer|not the right answer|already complete|too recently|Please wait|You must)[^\n]*", r"[^\n]*(?:correct answer|right answer|not the right answer|already complete|too recently|please wait|You must)[^\n]*"]:
+        hits = re.findall(pat, t)
+        if hits:
+            raw.write_text('\n'.join(hits) + '\n')
+            break
     for name, pat in [('CORRECT', r"[Tt]hat's the right answer"),
                       ('WRONG', r'[Tt]hat is not the right answer'),
                       ('ALREADY_SOLVED', r'[Dd]id you already complete it'),
