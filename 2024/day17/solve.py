@@ -18,8 +18,8 @@ def run(prog,A,B=0,C=0,cap=None):
             out.append(combo(o)&7)
             if cap and len(out)>=cap: return (A,B,C,out)
             ip+=2
-        elif op==6: B >>= combo(o); ip+=2
-        elif op==7: C >>= combo(o); ip+=2
+        elif op==6: B=A>>combo(o); ip+=2
+        elif op==7: C=A>>combo(o); ip+=2
     return A,B,C,out
 
 def p2_search(prog):
