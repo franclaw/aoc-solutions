@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Adaptive submission: after an initial silence, submit one at a time.
 On any non-CORRECT verdict (except ALREADY_SOLVED), stop immediately to
-avoid extending the account penalty. Usage: adaptive_queue.py SILENCE_S 'YEAR DAY LEVEL' ..."""
+avoid extending the account penalty.
+Usage: adaptive_queue.py SILENCE_S GAP_S 'YEAR DAY LEVEL' ..."""
 import subprocess, sys, time, re
 
-silence=int(sys.argv[1]); jobs=sys.argv[2:]
+silence=int(sys.argv[1]); gap=int(sys.argv[2]); jobs=sys.argv[3:]
 time.sleep(silence)
 for j in jobs:
     y,d,lv=j.split()
@@ -17,5 +18,5 @@ for j in jobs:
     if v not in ('CORRECT','ALREADY_SOLVED'):
         print('ABORT — penalty active, leaving rest unsent', flush=True)
         break
-    time.sleep(240)
+    time.sleep(gap)
 print('QUEUE END', flush=True)
