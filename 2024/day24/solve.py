@@ -75,15 +75,19 @@ def make_vecs(n,seed=42):
         vecs.append((x,y))
     return vecs
 
-def wrong_bits(order, wire_map, xbits, ybits, znames, vecs, expected_fn):
+def wrong_bits(order, gates, xbits, ybits, znames, vecs, expected_fn):
     bad=set()
+    prod={g[0] for g in gates}
     for x,y in vecs:
         init=dict(zip(xbits,[(x>>i)&1 for i in range(len(xbits))]))
         init.update(zip(ybits,[(y>>i)&1 for i in range(len(ybits))]))
-        v=sim_val(order,wire_map,init)
+        vals2=dict(init)
+        for out,op,a,b in order:
+            va=vals2[a]; vb=vals2[b]
+            vals2[out]= {'AND':va&vb,'OR':va|vb,'XOR':va^vb}[op]
         got=0; exp=expected_fn(x,y)&((1<<len(znames))-1)
         for i,w in enumerate(znames):
-            got |= v.get(wire_map.get(w,w),0)<<i
+            got |= vals2.get(w,0)<<i
         d=got^exp
         i=0
         while d and i<len(znames):
@@ -91,48 +95,49 @@ def wrong_bits(order, wire_map, xbits, ybits, znames, vecs, expected_fn):
             d>>=1; i+=1
     return bad
 
+def cone_for(gates, zi):
+    prod={g[0]: g for g in gates}
+    seen=set(); stack=[zi]
+    while stack:
+        w=stack.pop()
+        g=prod.get(w)
+        if g is None or g[0] in seen: continue
+        seen.add(g[0])
+        stack.extend([g[2],g[3]])
+    return seen
+
 def solve_swaps(vals, gates, nbits, required=4, expected_fn=lambda x,y:x+y, znames=None):
-    order=topo(gates)
     xbits=[f'x{i:02d}' for i in range(nbits)]
     ybits=[f'y{i:02d}' for i in range(nbits)]
     if znames is None: znames=[f'z{i:02d}' for i in range(nbits+1)]
     vecs_big=make_vecs(24,nbits)
     vecs_small=vecs_big[:6]
     outs=[g[0] for g in gates]
-    def cone_gates(wire_map, zi):
-        # raw outputs affecting actual wire name zi
-        prod={wire_map.get(g[0],g[0]): g for g in gates}
-        seen=set(); stack=[zi]
-        while stack:
-            w=stack.pop()
-            g=prod.get(w)
-            if g is None or g[0] in seen: continue
-            seen.add(g[0])
-            rawa=wire_map.get(g[2],g[2]); rawb=wire_map.get(g[3],g[3])
-            # raw feeders: find gate whose effective name equals these
-            for feed in (g[2],g[3]):
-                eff=wire_map.get(feed,feed)
-                if eff in prod: stack.append(feed)
-        return seen
     found=[]
-    def dfs(wire_map, used):
-        bad=wrong_bits(order, wire_map, xbits, ybits, znames, vecs_big, expected_fn)
+    def dfs(cur_gates, used):
+        order=topo(cur_gates)
+        bad=wrong_bits(order, cur_gates, xbits, ybits, znames, vecs_big, expected_fn)
         if not bad:
             if len(used)//2==required:
                 found.append(sorted(used)); return True
             return False
         i=min(bad)
-        cone=cone_gates(wire_map, znames[i])
-        cands=[o for o in outs if o in cone] or []
-        for a in cands:
+        cone=cone_for(cur_gates, znames[i])
+        for a in outs:
+            if a not in cone: continue
             for b in outs:
                 if a==b or a in used or b in used: continue
-                wm=dict(wire_map); wm[a]=b; wm[b]=a
-                b1=wrong_bits(order, wm, xbits, ybits, znames, vecs_small, expected_fn)
+                ng=[list(g) for g in cur_gates]
+                ia=next(k for k,g2 in enumerate(ng) if g2[0]==a)
+                ib=next(k for k,g2 in enumerate(ng) if g2[0]==b)
+                ng[ia][0], ng[ib][0] = b, a
+                o2=topo(ng)
+                if len(o2)!=len(ng): continue
+                b1=wrong_bits(o2, ng, xbits, ybits, znames, vecs_small, expected_fn)
                 if i in b1: continue
-                if dfs(wm, used|{a,b}): return True
+                if dfs(ng, used|{a,b}): return True
         return False
-    ok=dfs({}, frozenset())
+    ok=dfs([list(g) for g in gates], frozenset())
     return found[0] if ok else None
 
 if __name__=='__main__' and True:
