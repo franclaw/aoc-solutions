@@ -66,75 +66,85 @@ def sim_val(order, wire_map, init):
         vals[out]= {'AND':va&vb,'OR':va|vb,'XOR':va^vb}[op]
     return vals
 
-def make_vecs(n,seed=42):
-    rnd=random.Random(seed)
+def solve_swaps(vals, gates, nbits, required=4, expected_fn=lambda x,y:x+y, znames=None):
+    NV=48
+    if znames is None: znames=[f'z{i:02d}' for i in range(nbits+1)]
+    import random
+    rnd=random.Random(42)
     vecs=[]
-    for i in range(n):
-        x=rnd.getrandbits(n) if i>2 else [0,(1<<n)-1,rnd.getrandbits(n)//2][i]
-        y=rnd.getrandbits(n) if i>2 else (0 if i==0 else (1<<n)-1 if i==1 else rnd.getrandbits(n))
+    for i in range(NV):
+        if i==0: x,y=0,0
+        elif i==1: x=y=(1<<nbits)-1
+        else: x,y=rnd.getrandbits(nbits),rnd.getrandbits(nbits)
         vecs.append((x,y))
-    return vecs
-
-def wrong_bits(order, gates, xbits, ybits, znames, vecs, expected_fn):
-    bad=set()
-    prod={g[0] for g in gates}
-    for x,y in vecs:
-        init=dict(zip(xbits,[(x>>i)&1 for i in range(len(xbits))]))
-        init.update(zip(ybits,[(y>>i)&1 for i in range(len(ybits))]))
-        vals2=dict(init)
-        for out,op,a,b in order:
+    # packed vectors: bit i = value under vec i
+    Xb=0; Yb=0
+    for i,(x,y) in enumerate(vecs):
+        Xb |= (x&1)<<i
+        Yb |= (y&1)<<i
+    def pack_bit(bit, which):
+        p=0
+        for i,v in enumerate(vecs): p |= ((v[which]>>bit)&1)<<i
+        return p
+    XB=[pack_bit(b,0) for b in range(nbits)]
+    YB=[pack_bit(b,1) for b in range(nbits)]
+    def exp_bit(bit, carry):
+        p=0
+        for i,(x,y) in enumerate(vecs):
+            s=((x>>bit)&1)+((y>>bit)&1)+(carry>>i)&1 if False else (((x>>bit)&1)+((y>>bit)&1)+((carry>>i)&1))
+            p |= (((x>>bit)&1)^((y>>bit)&1)^((carry>>i)&1))<<i
+        return p
+    def sim_bits(cur):
+        vals2={}
+        vals2.update({f'x{i:02d}':XB[i] for i in range(nbits)})
+        vals2.update({f'y{i:02d}':YB[i] for i in range(nbits)})
+        for out,op,a,b in cur:
             va=vals2[a]; vb=vals2[b]
             vals2[out]= {'AND':va&vb,'OR':va|vb,'XOR':va^vb}[op]
-        got=0; exp=expected_fn(x,y)&((1<<len(znames))-1)
-        for i,w in enumerate(znames):
-            got |= vals2.get(w,0)<<i
-        d=got^exp
-        i=0
-        while d and i<len(znames):
-            if d&1: bad.add(i)
-            d>>=1; i+=1
-    return bad
-
-def cone_for(gates, zi):
-    prod={g[0]: g for g in gates}
-    seen=set(); stack=[zi]
-    while stack:
-        w=stack.pop()
-        g=prod.get(w)
-        if g is None or g[0] in seen: continue
-        seen.add(g[0])
-        stack.extend([g[2],g[3]])
-    return seen
-
-def solve_swaps(vals, gates, nbits, required=4, expected_fn=lambda x,y:x+y, znames=None):
-    xbits=[f'x{i:02d}' for i in range(nbits)]
-    ybits=[f'y{i:02d}' for i in range(nbits)]
-    if znames is None: znames=[f'z{i:02d}' for i in range(nbits+1)]
-    vecs_big=make_vecs(24,nbits)
-    vecs_small=vecs_big[:6]
+        return vals2
+    def expected_bits():
+        exp={}
+        for bit,w in enumerate(znames):
+            p=0
+            for i,(x,y) in enumerate(vecs): p |= ((expected_fn(x,y)>>bit)&1)<<i
+            exp[w]=p
+        return exp
+    EXP=expected_bits()
     outs=[g[0] for g in gates]
+    def bad_bits(vals2):
+        return [i for i,w in enumerate(znames) if vals2.get(w,0)!=EXP[w]]
+    def cone_for(cur, zi):
+        prod={g[0]: g for g in cur}
+        seen=set(); stack=[zi]
+        while stack:
+            w=stack.pop()
+            g=prod.get(w)
+            if g is None or g[0] in seen: continue
+            seen.add(g[0])
+            stack.extend([g[2],g[3]])
+        return seen
     found=[]
-    def dfs(cur_gates, used):
-        order=topo(cur_gates)
-        bad=wrong_bits(order, cur_gates, xbits, ybits, znames, vecs_big, expected_fn)
+    def dfs(cur, used):
+        order=topo(cur)
+        v=sim_bits(order)
+        bad=bad_bits(v)
         if not bad:
             if len(used)//2==required:
                 found.append(sorted(used)); return True
             return False
-        i=min(bad)
-        cone=cone_for(cur_gates, znames[i])
+        i=bad[0]
+        cone=cone_for(order, znames[i])
+        ia_map={g[0]:k for k,g in enumerate(cur)}
         for a in outs:
-            if a not in cone: continue
+            if a not in cone or a in used: continue
             for b in outs:
-                if a==b or a in used or b in used: continue
-                ng=[list(g) for g in cur_gates]
-                ia=next(k for k,g2 in enumerate(ng) if g2[0]==a)
-                ib=next(k for k,g2 in enumerate(ng) if g2[0]==b)
-                ng[ia][0], ng[ib][0] = b, a
+                if a==b or b in used: continue
+                ng=[list(g) for g in cur]
+                ng[ia_map[a]][0], ng[ia_map[b]][0] = b, a
                 o2=topo(ng)
                 if len(o2)!=len(ng): continue
-                b1=wrong_bits(o2, ng, xbits, ybits, znames, vecs_small, expected_fn)
-                if i in b1: continue
+                v2=sim_bits(o2)
+                if i in bad_bits(v2): continue
                 if dfs(ng, used|{a,b}): return True
         return False
     ok=dfs([list(g) for g in gates], frozenset())

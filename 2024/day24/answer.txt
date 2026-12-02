@@ -1,2 +1,2 @@
 p1 53190357879014
-p2 pending
+p2 bks,hnd,nrn,tdv,tjp,z09,z16,z23
