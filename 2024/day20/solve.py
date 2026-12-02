@@ -36,10 +36,14 @@ if __name__=='__main__':
         m=re.search(r'(#+\n(?:#.*#\n)+#+)', txt)
         dist=load(m.group(1))
         cnt=cheats(dist,2)
-        print({k:v for k,v in sorted(cnt.items())})
-        print('p1', sum(v for k,v in cnt.items() if k>=100))
+        print('p1 example', sum(v for k,v in cnt.items() if k>=100))  # expect 1
+        cnt2=cheats(dist,20)
+        exp={50:32,52:31,54:29,56:39,58:25,60:23,62:20,64:19,66:12,68:14,70:12,72:22,74:4,76:3}
+        ok=all(sum(v for k,v in cnt2.items() if k>=t)==n for t,n in exp.items())
+        print('p2 example table check:', 'OK' if ok else 'FAIL')
     else:
         dist=load(txt)
         cnt=cheats(dist,2)
         print('p1', sum(v for k,v in cnt.items() if k>=100))
-        print('p2 pending')
+        cnt2=cheats(dist,20)
+        print('p2', sum(v for k,v in cnt2.items() if k>=100))
