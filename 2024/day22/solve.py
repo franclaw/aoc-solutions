@@ -34,5 +34,4 @@ def p2(secrets, seq_len=4):
 if __name__=='__main__':
     secrets=[int(l) for l in open(sys.argv[1]).read().split()]
     print('p1', p1(secrets))
-    if sys.argv[1]!='input.txt':
-        print('p2', p2(secrets))
+    print('p2', p2(secrets))
