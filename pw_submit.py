@@ -35,7 +35,7 @@ def main():
     lvl = '1' if lv == 'p1' else '2'
     ans = answer_from_file(year, day, lv)
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
+        browser = pw.chromium.launch(headless=True, executable_path='/usr/bin/chromium')
         ctx = browser.new_context()
         ctx.add_cookies([{'name': 'session', 'value': COOKIE,
                           'domain': '.adventofcode.com', 'path': '/'}])
