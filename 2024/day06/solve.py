@@ -42,6 +42,7 @@ if __name__=='__main__':
     print('p1', len(visited), 'looped' if looped else 'exited')
     n=0
     for cand in candidates():
+        if cand==gpos: continue
         _,lp=simulate(cand)
         if lp: n+=1
     print('p2', n)
