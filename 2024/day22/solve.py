@@ -19,7 +19,8 @@ def p1(secrets):
 def p2(secrets, seq_len=4):
     scores={}  # seq -> per-secret best
     for s in secrets:
-        _,pr=evolve(s,2000)
+        _,ev=evolve(s,2000)
+        pr=[s%10]+ev  # text: first price has no change; 2000 changes total
         best={}
         seen=set()
         for i in range(seq_len, len(pr)):
