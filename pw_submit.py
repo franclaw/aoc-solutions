@@ -25,7 +25,7 @@ def verdict_text(page):
             raw.write_text('\n'.join(hits) + '\n')
             break
     for name, pat in [('CORRECT', r"[Tt]hat's the right answer"),
-                      ('WRONG', r"[Tt]hat(?:\u2019'?s|\s+is)? not the right answer"),
+                      ('WRONG', r'(?i)not the right answer'),
                       ('ALREADY_SOLVED', r'[Dd]id you already complete it'),
                       ('RATE_LIMITED', r'[Pp]lease wait|too recently'),
                       ('REDACTED', r"[Yy]ou haven't solved this"),
