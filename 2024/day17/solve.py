@@ -23,20 +23,22 @@ def run(prog,A,B=0,C=0,cap=None):
     return A,B,C,out
 
 def p2_search(prog):
-    n=len(prog)
-    target=','.join(map(str,prog))
-    cands={0}
-    for depth in range(n):  # fix output digit #depth: extend candidates with 3 high bits
-        nxt=set()
-        for a in cands:
-            for d in range(8):
-                A=a|(d<<(3*depth))
-                outs=run(prog,A)[3]
-                if len(outs)>depth and outs[depth]==prog[depth]:
-                    nxt.add(A)
+    # Backward construction: maintain all v such that run(v) outputs exactly the
+    # remaining suffix prog[k:]. Start from the post-loop state {0}: the loop
+    # continues iff A>>3 != 0 after adv. Each preimage of u>>3==v is u=8v+r,
+    # r in 0..7. Forward low-bit-first would be wrong: here an output can read
+    # bits ABOVE the group being fixed (cdv shift up to 7), so it prunes truth.
+    cands=[0]
+    for k in range(len(prog)-1,-1,-1):
+        nxt=[]
+        for v in cands:
+            for r in range(8):
+                u=v*8+r
+                if run(prog,u)[3]==prog[k:]:
+                    nxt.append(u)
         cands=nxt
         if not cands: return None
-    return min(a for a in cands if run(prog,a)[3]==prog)
+    return min(cands)
 
 def parse(text):
     A,B,C=map(int,re.findall(r'Register [ABC]: (\d+)',text))
@@ -46,4 +48,5 @@ def parse(text):
 if __name__=='__main__':
     A,B,C,prog=parse(open(sys.argv[1]).read())
     print('p1', ','.join(map(str, run(prog,A,B,C)[3])))
-    print('p2 pending')
+    a=p2_search(prog)
+    print('p2', a if a is not None else 'NOT FOUND')
