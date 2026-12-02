@@ -55,4 +55,4 @@ if __name__=='__main__':
     else:
         codes=[l.strip() for l in open(sys.argv[1]) if l.strip()]
         print('p1', complexity(codes,2))
-        print('p2 pending')
+        print('p2', complexity(codes,25))
