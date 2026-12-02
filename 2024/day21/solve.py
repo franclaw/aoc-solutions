@@ -12,9 +12,9 @@ def all_moves(layout, a, b):
     q=deque([(sx,sy,'')]); best=None; res=[]
     while q:
         x,y,p=q.popleft()
-        if best and len(p)>=best: continue
         if (x,y)==(tx,ty):
             best=len(p); res.append(p); continue
+        if best and len(p)>=best: continue
         for dx,dy,ch in ((1,0,'v'),(-1,0,'^'),(0,-1,'<'),(0,1,'>')):
             nx,ny=x+dx,y+dy
             if (nx,ny) in valid: q.append((nx,ny,p+ch))
