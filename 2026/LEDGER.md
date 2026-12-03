@@ -1,0 +1,15 @@
+# AoC 2026 marathon ledger (account: franclaw)
+Rules (inherited from 2025): no internet lookups; max 2 submissions per part; every attempt reported to Francis; commit+push before each submit; example-verify before submitting.
+Repo: github.com/franclaw/aoc-solutions.
+
+## Results (2026 = 25 days)
+Day 1:  p1 76923790, p2 117046800 — 1/1 correct each (Rust)
+Day 2:  p1 3958, p2 6511 — 1/1 correct each (waypoint distance walk; p2 greedy max-distance rearrangement)
+Day 3:  p1 418, p2 2544 — 1/1 correct each (tree-grid square count; p2 any-rotation via directed-edge 90° rotation, /4 dedup, all 8 puzzle examples green)
+
+Total correct on first attempt: 6/6. Stars: 6.
+
+## Operations notes
+- Unlock in this event is LATE: Day 2 nominal 01:00 CET 2026-12-02 still 404 at 01:41; solved by systemd unit `aoc-day2-watch` polling to 200, waking via `openclaw system event --mode now`.
+- `aoc status` on a not-yet-unlocked day prints `logged_in=False` even with a valid cookie (login marker absent on the 404 page). Verify auth against a live day before blaming the cookie.
+- `~/.config/aoc/session` must hold the BARE cookie value (CLI prepends `session=`).
