@@ -28,7 +28,10 @@ def main(paths):
             if line:
                 total += min_period(line)
     print(f"p1 {total}")
-    print(f"p2 pending")
+    joined = "".join(
+        line.strip() for path in paths for line in open(path) if line.strip()
+    )
+    print(f"p2 {min_period(joined)}")
 
 if __name__ == "__main__":
     main(sys.argv[1:] or ["input.txt"])
