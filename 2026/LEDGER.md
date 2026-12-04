@@ -13,3 +13,7 @@ Total correct on first attempt: 6/6. Stars: 6.
 - Unlock in this event is LATE: Day 2 nominal 01:00 CET 2026-12-02 still 404 at 01:41; solved by systemd unit `aoc-day2-watch` polling to 200, waking via `openclaw system event --mode now`.
 - `aoc status` on a not-yet-unlocked day prints `logged_in=False` even with a valid cookie (login marker absent on the 404 page). Verify auth against a live day before blaming the cookie.
 - `~/.config/aoc/session` must hold the BARE cookie value (CLI prepends `session=`).
+Day 4:  p1 8019, p2 1561 — 1/1 correct each (barcode printer: min period p s.t. known colors agree per residue mod p, ? wildcards; p2 = same test on all lines joined, example 16 verified). Started late: unlock watcher failed to fire.
+
+## Watcher incident log
+- Day 4: scheduled watcher (aoc-day4-watch) never fired; day solved 5h after unlock, still first-try. Root cause below.
