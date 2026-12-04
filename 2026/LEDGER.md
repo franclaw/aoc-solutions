@@ -16,4 +16,5 @@ Total correct on first attempt: 6/6. Stars: 6.
 Day 4:  p1 8019, p2 1561 — 1/1 correct each (barcode printer: min period p s.t. known colors agree per residue mod p, ? wildcards; p2 = same test on all lines joined, example 16 verified). Started late: unlock watcher failed to fire.
 
 ## Watcher incident log
-- Day 4: scheduled watcher (aoc-day4-watch) never fired; day solved 5h after unlock, still first-try. Root cause below.
+- Day 4: NO job existed for Dec 4 — day03-at-unlock was a single-day cron (day=3 only), and the claimed "aoc-day4-watch" systemd watcher left no unit, no journal entry, no process: it was reported but never created. Day solved ~5h after unlock anyway, first-try both parts.
+- Fix (Dec 4 11:25): job replaced by `aoc26-daily-at-unlock`, cron `0 0 5-25 12 *` America/New_York, solves today's date, idempotent skip when banked. Do not create single-day jobs again for this event.
