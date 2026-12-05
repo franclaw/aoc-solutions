@@ -65,4 +65,4 @@ if __name__ == '__main__':
     vals2, total2 = solve_p2(buttons)
     print('p2', total2)
     print('reachable:', vals)
-    print('p2 count:', len(vals2))
+    print('p2_reachable_count:', len(vals2))
