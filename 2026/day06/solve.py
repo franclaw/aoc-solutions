@@ -16,6 +16,7 @@ The embedding of a grid graph is rigid up to dihedral symmetry, which fixes the
 middle cell, so the choice of starting corner/direction does not matter.
 """
 import collections
+import os
 import re
 import sys
 
@@ -95,6 +96,45 @@ def solve(text):
     return cell[((n - 1) // 2, (n - 1) // 2)], n, cell
 
 
+def solve_p2(text, ref_text, target=2026):
+    """Fit the signed-permutation affine map from our arbitrary frame to the
+    reference frame fixed by the three anchors in the Part Two text, then report
+    the coordinates of light 2026 in that frame."""
+    anchors = [(int(a), (int(x), int(y)))
+               for a, x, y in re.findall(r'The light with ID (\d+) goes at coordinates (\d+),(\d+)',
+                                         ref_text)]
+    assert len(anchors) == 3, anchors
+    middle, n, cell = solve(text)
+    pos = {node: p for p, node in cell.items()}
+    (a1, t1), (a2, t2), (a3, t3) = anchors
+    p1, p2, p3 = (pos[a] for a in (a1, a2, a3))
+    # Solve M @ [dm em] = [d e] for the 2x2 integer matrix M.
+    dm = (p2[0] - p1[0], p2[1] - p1[1])
+    em = (p3[0] - p1[0], p3[1] - p1[1])
+    d = (t2[0] - t1[0], t2[1] - t1[1])
+    e = (t3[0] - t1[0], t3[1] - t1[1])
+    det = dm[0] * em[1] - dm[1] * em[0]
+    assert det != 0, 'anchors are collinear'
+    inv = [[em[1], -em[0]], [-dm[1], dm[0]]]        # inverse up to factor det
+    rows = []
+    for r in range(2):
+        # M row r must satisfy M_r . dm = d[r] and M_r . em = e[r]
+        num = (d[r] * inv[0][0] + e[r] * inv[1][0], d[r] * inv[0][1] + e[r] * inv[1][1])
+        assert num[0] % det == 0 and num[1] % det == 0, 'non-integer transform'
+        rows.append((num[0] // det, num[1] // det))
+    M = (rows[0], rows[1])
+    # A grid-to-grid isometry is exactly a signed permutation matrix.
+    assert sorted(abs(v) for row in M for v in row) == [0, 0, 1, 1], f'not a rotation/flip: {M}'
+
+    def map_pt(p):
+        return (t1[0] + M[0][0] * (p[0] - p1[0]) + M[0][1] * (p[1] - p1[1]),
+                t1[1] + M[1][0] * (p[0] - p1[0]) + M[1][1] * (p[1] - p1[1]))
+
+    for a, t in anchors:
+        assert map_pt(pos[a]) == t, f'anchor {a} mismatch: {map_pt(pos[a])} != {t}'
+    return map_pt(pos[target])
+
+
 def render(cell, n):
     w = max(len(str(v)) for v in cell.values())
     out = []
@@ -110,4 +150,9 @@ if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[2] == '--render':
         print(render(cell, n))
     print('p1', middle)
-    print('p2 pending')
+    ref = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'puzzle_p2.md')
+    if os.path.exists(ref):
+        x, y = solve_p2(text, open(ref).read())
+        print('p2', f'{x},{y}')
+    else:
+        print('p2 pending')
