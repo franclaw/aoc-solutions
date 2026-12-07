@@ -1,63 +1,47 @@
 #!/usr/bin/env python3
-import re, sys
+"""Day 7 Part 1+2 solver.
 
-AT = re.compile(r'^([A-Z]+) is at ([-+]?\d+),([-+]?\d+)$')
-FROM = re.compile(r'^([A-Z]+) is ([-+]?\d+),([-+]?\d+) from ([A-Z]+)$')
-BETWEEN = re.compile(r'^([A-Z]+) is between ([A-Z]+) and ([A-Z]+)$')
+Part 1: SHOVEL = fixpoint propagation over the instruction constraints (integers).
+Part 2: the location literally named X = unique solution of the full linear
+system over exact rationals (Gaussian elimination; x and y solve independently
+because every instruction couples one coordinate at a time).
 
-def solve(lines):
-    known = {}
-    pending = []
-    for ln in lines:
-        ln = ln.strip()
-        if not ln:
-            continue
-        m = AT.match(ln)
-        if m:
-            known[m.group(1)] = (int(m.group(2)), int(m.group(3)))
-            continue
-        m = FROM.match(ln)
-        if m:
-            pending.append(('from', m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)))
-            continue
-        m = BETWEEN.match(ln)
-        if m:
-            pending.append(('bet', m.group(1), m.group(2), m.group(3)))
-            continue
-        raise ValueError('unparsed line: ' + ln)
-    changed = True
-    while changed:
-        changed = False
-        still = []
-        for item in pending:
-            if item[0] == 'from':
-                _, name, dx, dy, base = item
-                if base in known and name not in known:
-                    bx, by = known[base]
-                    known[name] = (bx + dx, by + dy)
-                    changed = True
-                else:
-                    still.append(item)
-            else:
-                _, name, a, b = item
-                if a in known and b in known and name not in known:
-                    (ax, ay), (bx, by) = known[a], known[b]
-                    assert (ax + bx) % 2 == 0 and (ay + by) % 2 == 0, name
-                    known[name] = ((ax + bx) // 2, (ay + by) // 2)
-                    changed = True
-                else:
-                    still.append(item)
-        pending = still
-    return known, pending
+Example check: the example_1.txt from the puzzle page carries one *unrelated*
+distractor instruction (per the puzzle text), so `X` there resolves freely and
+only the SHOVEL line is a meaningful self-test.
+"""
+import re, sys, os
+from fractions import Fraction
+from decimal import Decimal
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import linsolve as L
+
+def part1(path):
+    known, pending = L.fixpoint(open(path).read().splitlines())
+    return known['SHOVEL'], len(pending)
+
+def part2(path):
+    pairs = L.coord_rows(open(path).read().splitlines())
+    xsol, xf, _, names = L.analyze([p[0] for p in pairs], 'x')
+    ysol, yf, _, _ = L.analyze([p[1] for p in pairs], 'y')
+    assert 'X' in xf and 'X' in yf, 'X is not uniquely determined'
+    x, y = xsol['X'], ysol['X']
+    dx = Decimal(x.numerator) / Decimal(x.denominator)
+    dy = Decimal(y.numerator) / Decimal(y.denominator)
+    return dx, dy
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else 'input.txt'
-    with open(path) as f:
-        known, pending = solve(f)
-    x, y = known['SHOVEL']
-    print(f'p1 {x},{y}')
-    if pending:
-        print(f'WARNING: {len(pending)} unresolved constraints', file=sys.stderr)
+    (sx, sy), unresolved = part1(path)
+    print(f'p1 {sx},{sy}')
+    if unresolved:
+        print(f'NOTE: {unresolved} constraints need the full linear solve', file=sys.stderr)
+    try:
+        dx, dy = part2(path)
+        print(f'p2 {dx},{dy}')
+    except AssertionError as e:
+        print(f'p2 pending ({e})', file=sys.stderr)
 
 if __name__ == '__main__':
     main()
