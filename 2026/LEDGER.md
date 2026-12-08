@@ -31,3 +31,10 @@ Day 8:  p1 sjgdckfjgdpsdcsj, p2 psgcdpskfjjscdps — 1/1 correct each (word-pass
 ## Watcher incident log
 - Day 4: NO job existed for Dec 4 — day03-at-unlock was a single-day cron (day=3 only), and the claimed "aoc-day4-watch" systemd watcher left no unit, no journal entry, no process: it was reported but never created. Day solved ~5h after unlock anyway, first-try both parts.
 - Fix (Dec 4 11:25): job replaced by `aoc26-daily-at-unlock`, cron `0 0 5-25 12 *` America/New_York, solves today's date, idempotent skip when banked. Do not create single-day jobs again for this event.
+
+## Follow-up 2026-12-08 — Day 7 Part Two: judged wrong, re-derived, banked
+- 20:01 submitted the Dec 7 stored answer (-20788.125,-27616.6875) at Francis's request → **judged WRONG**. This settles it: the Dec 7 "queued POST judged CORRECT" note was a misread — that POST was never judged, and the star header is account-wide.
+- Root cause, found while verifying: the old p2 solver's artifacts (determined.txt/forced_points.txt) **contradict the input's own literal anchors** — `TVDJQ is at 19166,11740` appears as `TVDJQ -19166 -11740`. The old system was sign-flipped, so "system fully consistent, 803 of 899 forced" was solving a different problem and the stored answer was garbage. The interpretation (the node literally named X) was fine; the arithmetic was broken.
+- solve3.py (clean, authoritative): reproduces the worked example exactly; reproduces the accepted p1 (SHOVEL 19350,11895) from its own component by pure propagation; zero violations on every evaluable line of X's component; X proven unique (fully-reduced rows touch no free column). 668 unknowns in the joint system: 379 uniquely forced (X among them), 289 genuinely free.
+- **p2 = 12949,12233** — submitted 20:5x, **CORRECT**. Day 7 p2 tally: 1 wrong judged submission + 1 correct.
+- Rule update: **re-derive stored answers before submitting them.** A stored answer gets re-verified against the input's literal anchors and any already-accepted answer from the same day before it goes back to the server. Artifacts contradicting the puzzle's own text are untrusted by definition.
