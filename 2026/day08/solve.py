@@ -3,6 +3,8 @@
 import re
 import sys
 
+from solve_p2 import char_at
+
 
 def extend(seed: str, target_len: int) -> str:
     s = seed
@@ -31,7 +33,9 @@ def main() -> None:
     data = open(sys.argv[1]).read()
     p = password(data)
     print("p1", p)
-    print("p2 pending")
+    seed, start, length = parse(data)
+    p2 = "".join(char_at(seed, start + 100_000_000_000_000 + i) for i in range(length))
+    print("p2", p2)
 
 
 if __name__ == "__main__":
