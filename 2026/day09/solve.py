@@ -101,9 +101,15 @@ def deduce(lines):
 def main(argv):
     path = argv[1] if len(argv) > 1 else "input.txt"
     lines = [ln for ln in open(path).read().splitlines() if ln]
-    deduced, total = deduce(lines)
+    deduced, p1 = deduce(lines)
     print(deduced, file=sys.stderr)
-    print(f"p1 {total}")
+    print(f"p1 {p1}")
+    import loop_solve
+
+    grid, p2, ok, why = loop_solve.solve(lines)
+    print(grid, file=sys.stderr)
+    print(f"# part two verified: {ok} ({why})", file=sys.stderr)
+    print(f"p2 {p2}")
 
 
 if __name__ == "__main__":
