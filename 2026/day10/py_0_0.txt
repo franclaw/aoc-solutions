@@ -1,0 +1,17 @@
+mask 1
+mask 4000
+mask 100000
+mask 80000000
+mask 200000
+mask 4000000000
+mask 400000
+mask 8000000000
+mask 8000
+mask 10000000000
+mask 2
+mask 20000000000
+mask 4
+mask 40000000000
+mask 8
+mask 10000
+mask 800000

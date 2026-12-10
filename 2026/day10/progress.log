@@ -1,0 +1,674 @@
+REGION 0 ncells=124 nrob=4 ncomp=4 sizes: 31 31 31 31
+  rob0 comp0
+  rob1 comp1
+  rob2 comp2
+  rob3 comp3
+k=4 nsub: 31 31 31 31  total=923521
+depth 1 frontier 2 visited 0
+depth 2 frontier 3 visited 0
+depth 3 frontier 7 visited 0
+depth 4 frontier 15 visited 0
+depth 5 frontier 31 visited 0
+depth 6 frontier 61 visited 0
+depth 7 frontier 116 visited 0
+depth 8 frontier 214 visited 0
+depth 9 frontier 350 visited 0
+depth 10 frontier 523 visited 0
+depth 11 frontier 753 visited 0
+depth 12 frontier 1041 visited 0
+depth 13 frontier 1438 visited 0
+depth 14 frontier 2017 visited 0
+depth 15 frontier 2836 visited 0
+depth 16 frontier 3848 visited 0
+depth 17 frontier 4913 visited 0
+depth 18 frontier 5848 visited 0
+depth 19 frontier 6684 visited 0
+depth 20 frontier 7733 visited 0
+depth 21 frontier 8959 visited 0
+depth 22 frontier 10519 visited 0
+depth 23 frontier 12618 visited 0
+depth 24 frontier 15281 visited 0
+depth 25 frontier 17951 visited 0
+depth 26 frontier 21038 visited 0
+depth 27 frontier 24079 visited 0
+depth 28 frontier 27254 visited 0
+depth 29 frontier 30383 visited 0
+depth 30 frontier 33418 visited 0
+depth 31 frontier 36010 visited 0
+depth 32 frontier 38158 visited 0
+depth 33 frontier 39485 visited 0
+depth 34 frontier 39860 visited 0
+depth 35 frontier 39737 visited 0
+depth 36 frontier 39328 visited 0
+depth 37 frontier 38334 visited 0
+depth 38 frontier 36429 visited 0
+REGION 1 ncells=204 nrob=12 ncomp=12 sizes: 17 17 17 17 17 17
+  rob0 comp0
+  rob1 comp1
+  rob2 comp2
+  rob3 comp3
+  rob4 comp4
+  rob5 comp5
+  rob6 comp6
+  rob7 comp7
+  rob8 comp8
+  rob9 comp9
+  rob10 comp10
+  rob11 comp11
+k=12 nsub: 17 17 17 17 17 17 17 17 17 17 17 17  total=582622237229761
+depth 1 frontier 4 visited 5
+depth 2 frontier 10 visited 15
+depth 3 frontier 22 visited 37
+depth 4 frontier 50 visited 87
+depth 5 frontier 116 visited 203
+depth 6 frontier 264 visited 467
+depth 7 frontier 615 visited 1082
+depth 8 frontier 1393 visited 2475
+depth 9 frontier 3096 visited 5571
+depth 10 frontier 6458 visited 12029
+depth 11 frontier 13335 visited 25364
+depth 12 frontier 27002 visited 42140
+depth 13 frontier 54600 visited 85905
+depth 14 frontier 109659 visited 174506
+depth 15 frontier 219264 visited 353649
+depth 16 frontier 434011 visited 705381
+depth 17 frontier 847689 visited 1388489
+depth 18 frontier 1630837 visited 2690074
+depth 19 frontier 3099679 visited 5096993
+depth 20 frontier 5819118 visited 9559237
+depth 21 frontier 10809519 visited 17212729
+depth 22 frontier 19896146 visited 29704941
+depth 23 frontier 36328584 visited 66033525
+depth 24 frontier 65930259 visited 115331857
+REGION 2 ncells=155 nrob=5 ncomp=5 sizes: 31 31 31 31 31
+  rob0 comp0
+  rob1 comp1
+  rob2 comp2
+  rob3 comp3
+  rob4 comp4
+k=5 nsub: 31 31 31 31 31  total=28629151
+depth 1 frontier 2 visited 0
+depth 2 frontier 3 visited 0
+depth 3 frontier 6 visited 0
+depth 4 frontier 13 visited 0
+depth 5 frontier 27 visited 0
+depth 6 frontier 53 visited 0
+depth 7 frontier 113 visited 0
+depth 8 frontier 221 visited 0
+depth 9 frontier 433 visited 0
+depth 10 frontier 817 visited 0
+depth 11 frontier 1491 visited 0
+depth 12 frontier 2587 visited 0
+depth 13 frontier 4324 visited 0
+depth 14 frontier 6844 visited 0
+depth 15 frontier 10584 visited 0
+depth 16 frontier 15754 visited 0
+depth 17 frontier 22682 visited 0
+depth 18 frontier 31839 visited 0
+depth 19 frontier 44862 visited 0
+depth 20 frontier 63125 visited 0
+depth 21 frontier 87696 visited 0
+depth 22 frontier 119666 visited 0
+depth 23 frontier 158427 visited 0
+depth 24 frontier 201619 visited 0
+depth 25 frontier 248623 visited 0
+depth 26 frontier 298642 visited 0
+depth 27 frontier 353206 visited 0
+depth 28 frontier 412129 visited 0
+depth 29 frontier 474748 visited 0
+depth 30 frontier 542058 visited 0
+depth 31 frontier 613772 visited 0
+depth 32 frontier 687606 visited 0
+depth 33 frontier 760726 visited 0
+depth 34 frontier 826655 visited 0
+REGION 3 ncells=381 nrob=3 ncomp=3 sizes: 127 127 127
+  rob0 comp0
+  rob1 comp1
+  rob2 comp2
+k=3 nsub: 127 127 127  total=2048383
+depth 1 frontier 2 visited 0
+depth 2 frontier 2 visited 0
+depth 3 frontier 3 visited 0
+depth 4 frontier 6 visited 0
+depth 5 frontier 11 visited 0
+depth 6 frontier 18 visited 0
+depth 7 frontier 28 visited 0
+depth 8 frontier 42 visited 0
+depth 9 frontier 69 visited 0
+depth 10 frontier 113 visited 0
+depth 11 frontier 183 visited 0
+depth 12 frontier 290 visited 0
+depth 13 frontier 451 visited 0
+depth 14 frontier 641 visited 0
+depth 15 frontier 886 visited 0
+depth 16 frontier 1137 visited 0
+depth 17 frontier 1449 visited 0
+depth 18 frontier 1764 visited 0
+depth 19 frontier 2139 visited 0
+depth 20 frontier 2496 visited 0
+depth 21 frontier 2939 visited 0
+depth 22 frontier 3315 visited 0
+depth 23 frontier 3769 visited 0
+depth 24 frontier 4297 visited 0
+depth 25 frontier 4955 visited 0
+depth 26 frontier 5674 visited 0
+depth 27 frontier 6450 visited 0
+depth 28 frontier 7171 visited 0
+depth 29 frontier 7916 visited 0
+depth 30 frontier 8623 visited 0
+depth 31 frontier 9541 visited 0
+depth 32 frontier 10199 visited 0
+depth 33 frontier 11066 visited 0
+depth 34 frontier 11980 visited 0
+depth 35 frontier 13102 visited 0
+depth 36 frontier 14102 visited 0
+depth 37 frontier 15303 visited 0
+depth 38 frontier 16521 visited 0
+depth 39 frontier 17665 visited 0
+depth 40 frontier 18750 visited 0
+depth 41 frontier 19992 visited 0
+depth 42 frontier 20982 visited 0
+depth 43 frontier 22262 visited 0
+depth 44 frontier 23204 visited 0
+depth 45 frontier 24568 visited 0
+depth 46 frontier 25514 visited 0
+depth 47 frontier 26930 visited 0
+depth 48 frontier 27880 visited 0
+depth 49 frontier 28854 visited 0
+depth 50 frontier 28999 visited 0
+depth 51 frontier 29462 visited 0
+depth 52 frontier 29921 visited 0
+depth 53 frontier 30590 visited 0
+depth 54 frontier 31316 visited 0
+depth 55 frontier 32017 visited 0
+depth 56 frontier 32386 visited 0
+depth 57 frontier 33219 visited 0
+depth 58 frontier 34037 visited 0
+depth 59 frontier 34827 visited 0
+depth 60 frontier 35370 visited 0
+depth 61 frontier 36228 visited 0
+depth 62 frontier 36715 visited 0
+depth 63 frontier 36713 visited 0
+depth 64 frontier 36496 visited 0
+depth 65 frontier 35951 visited 0
+depth 66 frontier 35552 visited 0
+depth 67 frontier 35210 visited 0
+depth 68 frontier 35071 visited 0
+REGION 4 ncells=2302 nrob=2 ncomp=2 sizes: 1151 1151
+  rob0 comp0
+  rob1 comp1
+t2 depth 1 frontier 2
+t2 depth 2 frontier 3
+t2 depth 3 frontier 6
+t2 depth 4 frontier 10
+t2 depth 5 frontier 18
+t2 depth 6 frontier 26
+t2 depth 7 frontier 30
+t2 depth 8 frontier 36
+t2 depth 9 frontier 42
+t2 depth 10 frontier 50
+t2 depth 11 frontier 53
+t2 depth 12 frontier 55
+t2 depth 13 frontier 63
+t2 depth 14 frontier 66
+t2 depth 15 frontier 75
+t2 depth 16 frontier 80
+t2 depth 17 frontier 87
+t2 depth 18 frontier 91
+t2 depth 19 frontier 96
+t2 depth 20 frontier 100
+t2 depth 21 frontier 115
+t2 depth 22 frontier 137
+t2 depth 23 frontier 153
+t2 depth 24 frontier 169
+t2 depth 25 frontier 182
+t2 depth 26 frontier 203
+t2 depth 27 frontier 213
+t2 depth 28 frontier 214
+t2 depth 29 frontier 206
+t2 depth 30 frontier 207
+t2 depth 31 frontier 219
+t2 depth 32 frontier 231
+t2 depth 33 frontier 255
+t2 depth 34 frontier 283
+t2 depth 35 frontier 296
+t2 depth 36 frontier 285
+t2 depth 37 frontier 302
+t2 depth 38 frontier 313
+t2 depth 39 frontier 320
+t2 depth 40 frontier 333
+t2 depth 41 frontier 329
+t2 depth 42 frontier 342
+t2 depth 43 frontier 371
+t2 depth 44 frontier 386
+t2 depth 45 frontier 386
+t2 depth 46 frontier 401
+t2 depth 47 frontier 423
+t2 depth 48 frontier 441
+t2 depth 49 frontier 472
+t2 depth 50 frontier 480
+t2 depth 51 frontier 519
+t2 depth 52 frontier 540
+t2 depth 53 frontier 559
+t2 depth 54 frontier 601
+t2 depth 55 frontier 636
+t2 depth 56 frontier 647
+t2 depth 57 frontier 686
+t2 depth 58 frontier 718
+t2 depth 59 frontier 748
+t2 depth 60 frontier 718
+t2 depth 61 frontier 753
+t2 depth 62 frontier 789
+t2 depth 63 frontier 828
+t2 depth 64 frontier 847
+t2 depth 65 frontier 877
+t2 depth 66 frontier 866
+t2 depth 67 frontier 876
+t2 depth 68 frontier 915
+t2 depth 69 frontier 988
+t2 depth 70 frontier 1001
+t2 depth 71 frontier 998
+t2 depth 72 frontier 1000
+t2 depth 73 frontier 1001
+t2 depth 74 frontier 979
+t2 depth 75 frontier 990
+t2 depth 76 frontier 1040
+t2 depth 77 frontier 1075
+t2 depth 78 frontier 1109
+t2 depth 79 frontier 1159
+t2 depth 80 frontier 1194
+t2 depth 81 frontier 1200
+t2 depth 82 frontier 1196
+t2 depth 83 frontier 1247
+t2 depth 84 frontier 1265
+t2 depth 85 frontier 1307
+t2 depth 86 frontier 1350
+t2 depth 87 frontier 1368
+t2 depth 88 frontier 1418
+t2 depth 89 frontier 1479
+t2 depth 90 frontier 1524
+t2 depth 91 frontier 1591
+t2 depth 92 frontier 1632
+t2 depth 93 frontier 1675
+t2 depth 94 frontier 1660
+t2 depth 95 frontier 1680
+t2 depth 96 frontier 1693
+t2 depth 97 frontier 1714
+t2 depth 98 frontier 1739
+t2 depth 99 frontier 1720
+t2 depth 100 frontier 1738
+t2 depth 101 frontier 1807
+t2 depth 102 frontier 1842
+t2 depth 103 frontier 1797
+t2 depth 104 frontier 1780
+t2 depth 105 frontier 1762
+t2 depth 106 frontier 1748
+t2 depth 107 frontier 1677
+t2 depth 108 frontier 1682
+t2 depth 109 frontier 1685
+t2 depth 110 frontier 1741
+t2 depth 111 frontier 1798
+t2 depth 112 frontier 1835
+t2 depth 113 frontier 1830
+t2 depth 114 frontier 1874
+t2 depth 115 frontier 1894
+t2 depth 116 frontier 1977
+t2 depth 117 frontier 1971
+t2 depth 118 frontier 1977
+t2 depth 119 frontier 1938
+t2 depth 120 frontier 1952
+t2 depth 121 frontier 1978
+t2 depth 122 frontier 1997
+t2 depth 123 frontier 1927
+t2 depth 124 frontier 1947
+t2 depth 125 frontier 1933
+t2 depth 126 frontier 1965
+t2 depth 127 frontier 1980
+t2 depth 128 frontier 1893
+t2 depth 129 frontier 1839
+t2 depth 130 frontier 1822
+t2 depth 131 frontier 1777
+t2 depth 132 frontier 1759
+t2 depth 133 frontier 1824
+t2 depth 134 frontier 1897
+t2 depth 135 frontier 1925
+t2 depth 136 frontier 1886
+t2 depth 137 frontier 1895
+t2 depth 138 frontier 1898
+t2 depth 139 frontier 1876
+t2 depth 140 frontier 1847
+t2 depth 141 frontier 1816
+t2 depth 142 frontier 1795
+t2 depth 143 frontier 1823
+t2 depth 144 frontier 1823
+t2 depth 145 frontier 1789
+t2 depth 146 frontier 1812
+t2 depth 147 frontier 1822
+t2 depth 148 frontier 1812
+t2 depth 149 frontier 1756
+t2 depth 150 frontier 1758
+t2 depth 151 frontier 1811
+t2 depth 152 frontier 1872
+t2 depth 153 frontier 1856
+t2 depth 154 frontier 1871
+t2 depth 155 frontier 1909
+t2 depth 156 frontier 1894
+t2 depth 157 frontier 1895
+t2 depth 158 frontier 1852
+t2 depth 159 frontier 1804
+t2 depth 160 frontier 1736
+t2 depth 161 frontier 1763
+t2 depth 162 frontier 1769
+t2 depth 163 frontier 1730
+t2 depth 164 frontier 1723
+t2 depth 165 frontier 1746
+t2 depth 166 frontier 1723
+t2 depth 167 frontier 1732
+t2 depth 168 frontier 1744
+t2 depth 169 frontier 1765
+t2 depth 170 frontier 1763
+t2 depth 171 frontier 1779
+t2 depth 172 frontier 1784
+t2 depth 173 frontier 1805
+t2 depth 174 frontier 1854
+t2 depth 175 frontier 1927
+t2 depth 176 frontier 1954
+t2 depth 177 frontier 2033
+t2 depth 178 frontier 2107
+t2 depth 179 frontier 2167
+t2 depth 180 frontier 2169
+t2 depth 181 frontier 2213
+t2 depth 182 frontier 2267
+t2 depth 183 frontier 2280
+t2 depth 184 frontier 2309
+t2 depth 185 frontier 2331
+t2 depth 186 frontier 2334
+t2 depth 187 frontier 2363
+t2 depth 188 frontier 2404
+t2 depth 189 frontier 2474
+t2 depth 190 frontier 2530
+t2 depth 191 frontier 2607
+t2 depth 192 frontier 2632
+t2 depth 193 frontier 2685
+t2 depth 194 frontier 2702
+t2 depth 195 frontier 2831
+t2 depth 196 frontier 2847
+t2 depth 197 frontier 2909
+t2 depth 198 frontier 2861
+t2 depth 199 frontier 2902
+t2 depth 200 frontier 2967
+t2 depth 201 frontier 3087
+t2 depth 202 frontier 3184
+t2 depth 203 frontier 3190
+t2 depth 204 frontier 3225
+t2 depth 205 frontier 3288
+t2 depth 206 frontier 3319
+t2 depth 207 frontier 3337
+t2 depth 208 frontier 3296
+t2 depth 209 frontier 3291
+t2 depth 210 frontier 3245
+t2 depth 211 frontier 3124
+t2 depth 212 frontier 3053
+t2 depth 213 frontier 3054
+t2 depth 214 frontier 2964
+t2 depth 215 frontier 2915
+t2 depth 216 frontier 2902
+t2 depth 217 frontier 2940
+t2 depth 218 frontier 2907
+t2 depth 219 frontier 2853
+t2 depth 220 frontier 2794
+t2 depth 221 frontier 2771
+t2 depth 222 frontier 2796
+t2 depth 223 frontier 2826
+t2 depth 224 frontier 2807
+t2 depth 225 frontier 2895
+t2 depth 226 frontier 2913
+t2 depth 227 frontier 2923
+t2 depth 228 frontier 2933
+t2 depth 229 frontier 2909
+t2 depth 230 frontier 2903
+t2 depth 231 frontier 2947
+t2 depth 232 frontier 2981
+t2 depth 233 frontier 3101
+t2 depth 234 frontier 3135
+t2 depth 235 frontier 3235
+t2 depth 236 frontier 3278
+t2 depth 237 frontier 3318
+t2 depth 238 frontier 3337
+t2 depth 239 frontier 3380
+t2 depth 240 frontier 3446
+t2 depth 241 frontier 3456
+t2 depth 242 frontier 3529
+t2 depth 243 frontier 3542
+t2 depth 244 frontier 3577
+t2 depth 245 frontier 3600
+t2 depth 246 frontier 3659
+t2 depth 247 frontier 3752
+t2 depth 248 frontier 3793
+t2 depth 249 frontier 3779
+t2 depth 250 frontier 3774
+t2 depth 251 frontier 3773
+t2 depth 252 frontier 3733
+t2 depth 253 frontier 3725
+t2 depth 254 frontier 3568
+t2 depth 255 frontier 3448
+t2 depth 256 frontier 3401
+t2 depth 257 frontier 3346
+t2 depth 258 frontier 3282
+t2 depth 259 frontier 3220
+t2 depth 260 frontier 3264
+t2 depth 261 frontier 3273
+t2 depth 262 frontier 3227
+t2 depth 263 frontier 3203
+t2 depth 264 frontier 3227
+t2 depth 265 frontier 3198
+t2 depth 266 frontier 3178
+t2 depth 267 frontier 3159
+t2 depth 268 frontier 3096
+t2 depth 269 frontier 3053
+t2 depth 270 frontier 3073
+t2 depth 271 frontier 3040
+t2 depth 272 frontier 2979
+t2 depth 273 frontier 2962
+t2 depth 274 frontier 2993
+t2 depth 275 frontier 2989
+t2 depth 276 frontier 2918
+t2 depth 277 frontier 2913
+t2 depth 278 frontier 2944
+t2 depth 279 frontier 2974
+t2 depth 280 frontier 2952
+t2 depth 281 frontier 3029
+t2 depth 282 frontier 3156
+t2 depth 283 frontier 3193
+t2 depth 284 frontier 3182
+t2 depth 285 frontier 3160
+t2 depth 286 frontier 3134
+t2 depth 287 frontier 3158
+t2 depth 288 frontier 3220
+t2 depth 289 frontier 3253
+t2 depth 290 frontier 3250
+t2 depth 291 frontier 3234
+t2 depth 292 frontier 3301
+t2 depth 293 frontier 3312
+t2 depth 294 frontier 3296
+t2 depth 295 frontier 3265
+t2 depth 296 frontier 3286
+t2 depth 297 frontier 3307
+t2 depth 298 frontier 3352
+t2 depth 299 frontier 3513
+t2 depth 300 frontier 3589
+t2 depth 301 frontier 3647
+t2 depth 302 frontier 3633
+t2 depth 303 frontier 3680
+t2 depth 304 frontier 3690
+t2 depth 305 frontier 3776
+t2 depth 306 frontier 3781
+t2 depth 307 frontier 3843
+t2 depth 308 frontier 3862
+t2 depth 309 frontier 3832
+t2 depth 310 frontier 3761
+t2 depth 311 frontier 3766
+t2 depth 312 frontier 3710
+t2 depth 313 frontier 3697
+t2 depth 314 frontier 3643
+t2 depth 315 frontier 3672
+t2 depth 316 frontier 3620
+t2 depth 317 frontier 3616
+t2 depth 318 frontier 3574
+t2 depth 319 frontier 3576
+t2 depth 320 frontier 3595
+t2 depth 321 frontier 3618
+t2 depth 322 frontier 3638
+t2 depth 323 frontier 3664
+t2 depth 324 frontier 3591
+t2 depth 325 frontier 3519
+t2 depth 326 frontier 3513
+t2 depth 327 frontier 3438
+t2 depth 328 frontier 3393
+t2 depth 329 frontier 3373
+t2 depth 330 frontier 3344
+t2 depth 331 frontier 3311
+t2 depth 332 frontier 3255
+t2 depth 333 frontier 3273
+t2 depth 334 frontier 3337
+t2 depth 335 frontier 3354
+t2 depth 336 frontier 3338
+t2 depth 337 frontier 3312
+t2 depth 338 frontier 3263
+t2 depth 339 frontier 3254
+t2 depth 340 frontier 3235
+t2 depth 341 frontier 3115
+t2 depth 342 frontier 3042
+t2 depth 343 frontier 2965
+t2 depth 344 frontier 2925
+t2 depth 345 frontier 2920
+t2 depth 346 frontier 2955
+t2 depth 347 frontier 3005
+t2 depth 348 frontier 2958
+t2 depth 349 frontier 2938
+t2 depth 350 frontier 2947
+t2 depth 351 frontier 2912
+t2 depth 352 frontier 2920
+t2 depth 353 frontier 2881
+t2 depth 354 frontier 2827
+t2 depth 355 frontier 2801
+t2 depth 356 frontier 2788
+t2 depth 357 frontier 2800
+t2 depth 358 frontier 2738
+t2 depth 359 frontier 2684
+t2 depth 360 frontier 2652
+t2 depth 361 frontier 2579
+t2 depth 362 frontier 2525
+t2 depth 363 frontier 2529
+t2 depth 364 frontier 2563
+t2 depth 365 frontier 2558
+t2 depth 366 frontier 2535
+t2 depth 367 frontier 2585
+t2 depth 368 frontier 2563
+t2 depth 369 frontier 2556
+t2 depth 370 frontier 2521
+t2 depth 371 frontier 2586
+t2 depth 372 frontier 2624
+t2 depth 373 frontier 2665
+t2 depth 374 frontier 2678
+t2 depth 375 frontier 2744
+t2 depth 376 frontier 2831
+t2 depth 377 frontier 2955
+t2 depth 378 frontier 3053
+t2 depth 379 frontier 3220
+t2 depth 380 frontier 3351
+t2 depth 381 frontier 3483
+t2 depth 382 frontier 3578
+t2 depth 383 frontier 3629
+t2 depth 384 frontier 3654
+t2 depth 385 frontier 3608
+t2 depth 386 frontier 3657
+t2 depth 387 frontier 3667
+t2 depth 388 frontier 3651
+t2 depth 389 frontier 3682
+t2 depth 390 frontier 3713
+t2 depth 391 frontier 3696
+t2 depth 392 frontier 3741
+t2 depth 393 frontier 3735
+t2 depth 394 frontier 3710
+t2 depth 395 frontier 3630
+t2 depth 396 frontier 3581
+t2 depth 397 frontier 3551
+t2 depth 398 frontier 3542
+t2 depth 399 frontier 3570
+t2 depth 400 frontier 3594
+t2 depth 401 frontier 3631
+t2 depth 402 frontier 3636
+t2 depth 403 frontier 3631
+t2 depth 404 frontier 3574
+t2 depth 405 frontier 3511
+t2 depth 406 frontier 3483
+t2 depth 407 frontier 3445
+t2 depth 408 frontier 3466
+t2 depth 409 frontier 3497
+t2 depth 410 frontier 3450
+t2 depth 411 frontier 3428
+t2 depth 412 frontier 3368
+t2 depth 413 frontier 3322
+t2 depth 414 frontier 3239
+t2 depth 415 frontier 3266
+t2 depth 416 frontier 3278
+t2 depth 417 frontier 3227
+t2 depth 418 frontier 3205
+t2 depth 419 frontier 3240
+t2 depth 420 frontier 3191
+t2 depth 421 frontier 3219
+t2 depth 422 frontier 3150
+t2 depth 423 frontier 3080
+t2 depth 424 frontier 3118
+t2 depth 425 frontier 3134
+t2 depth 426 frontier 3132
+t2 depth 427 frontier 3172
+t2 depth 428 frontier 3242
+t2 depth 429 frontier 3298
+t2 depth 430 frontier 3317
+t2 depth 431 frontier 3352
+t2 depth 432 frontier 3420
+t2 depth 433 frontier 3473
+t2 depth 434 frontier 3480
+t2 depth 435 frontier 3514
+t2 depth 436 frontier 3508
+t2 depth 437 frontier 3576
+t2 depth 438 frontier 3564
+t2 depth 439 frontier 3571
+t2 depth 440 frontier 3540
+t2 depth 441 frontier 3663
+t2 depth 442 frontier 3674
+t2 depth 443 frontier 3739
+t2 depth 444 frontier 3691
+t2 depth 445 frontier 3699
+t2 depth 446 frontier 3748
+t2 depth 447 frontier 3819
+t2 depth 448 frontier 3797
+t2 depth 449 frontier 3705
+t2 depth 450 frontier 3629
+t2 depth 451 frontier 3521
+t2 depth 452 frontier 3493
+t2 depth 453 frontier 3427
+t2 depth 454 frontier 3367
+t2 depth 455 frontier 3259
+t2 depth 456 frontier 3180
+t2 depth 457 frontier 3145
+t2 depth 458 frontier 3047
+t2 depth 459 frontier 2932
+t2 depth 460 frontier 2850
+t2 depth 461 frontier 2848
+t2 depth 462 frontier 2775
+t2 depth 463 frontier 2699
+t2 depth 464 frontier 2693
+t2 depth 465 frontier 2677
+t2 depth 466 frontier 2604
+t2 depth 467 frontier 2508
+t2 depth 468 frontier 2421
+t2 depth 469 frontier 2463
+t2 depth 470 frontier 2491
+t2 depth 471 frontier 2508
+t2 depth 472 frontier 2377
+t2 depth 473 frontier 2378
+t2 depth 474 frontier 2403
+t2 depth 475 frontier 2445
