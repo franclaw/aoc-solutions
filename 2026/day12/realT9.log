@@ -1,0 +1,12 @@
+input.txt: rooms=36 root=T m=19
+k=1: max_live_side=1 root_answer=1236
+   CHECK k=1: expected None got 1236 -> MISMATCH
+k=2: max_live_side=1 root_answer=38136
+   CHECK k=2: expected None got 38136 -> MISMATCH
+k=3: max_live_side=1 root_answer=1150908
+k=4: max_live_side=1 root_answer=34833030
+k=5: max_live_side=1 root_answer=1053410270
+k=6: max_live_side=1 root_answer=31849581184
+k=7: max_live_side=1 root_answer=962961271228
+k=8: max_live_side=1 root_answer=29114898620228
+k=9: max_live_side=1 root_answer=880280834374996

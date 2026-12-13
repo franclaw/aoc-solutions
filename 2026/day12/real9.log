@@ -1,0 +1,12 @@
+input.txt: rooms=36 root=v m=19
+k=1: max_live_side=1 root_answer=None
+   CHECK k=1: expected None got None -> OK
+k=2: max_live_side=1 root_answer=None
+   CHECK k=2: expected None got None -> OK
+k=3: max_live_side=1 root_answer=None
+k=4: max_live_side=1 root_answer=None
+k=5: max_live_side=1 root_answer=None
+k=6: max_live_side=1 root_answer=None
+k=7: max_live_side=1 root_answer=None
+k=8: max_live_side=1 root_answer=None
+k=9: max_live_side=1 root_answer=None

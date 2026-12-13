@@ -1,0 +1,6 @@
+rooms=36 root=v m=19 depth=8
+depth 1: compose 0.3s H-violations: 0
+d=1 answer (real k=1; brute-verified INF=1125899906842624): 1125899906842624
+depth 2: compose 0.3s H-violations: 0 answer=1125899906842624
+depth 3: compose 0.3s H-violations: 290 answer=1125899906842624
+H(3) FAILED — aborting

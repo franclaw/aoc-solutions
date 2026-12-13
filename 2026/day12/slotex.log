@@ -1,0 +1,8 @@
+d=1 (k=1) pipeline answer: 40  (expected 40)
+d=2 (k=2) pipeline answer: 1125899906842624  (0.0s)
+d=3 (k=3) pipeline answer: 124  (0.0s)
+d=4 (k=4) pipeline answer: 1125899906842624  (0.0s)
+d=5 (k=5) pipeline answer: 1125899906842624  (0.0s)
+d=6 (k=6) pipeline answer: 1125899906842624  (0.0s)
+d=7 (k=7) pipeline answer: 1125899906842624  (0.0s)
+d=8 (k=8) pipeline answer: 1125899906842624  (0.0s)
